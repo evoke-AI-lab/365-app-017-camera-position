@@ -28,5 +28,8 @@
   "licence": "MIT",
   "repoUrl": "https://github.com/evoke-AI-lab/365-app-017-camera-position",
   "author": "DD365",
-  "screenshots": []
+  "screenshots": [
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-017-camera-position/main/catalogue/preview.webp"
+  ],
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-017-camera-position/main/catalogue/icon.png"
 }
