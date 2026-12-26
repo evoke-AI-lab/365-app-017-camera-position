@@ -1,0 +1,311 @@
+body.w3.camera {
+  --paper: #f3f2eb;
+  --white: #fffefb;
+  --ink: #102c38;
+  --accent: #135d65;
+  --sub: #53666d;
+  --dim: #e5e8df;
+  --line: #d7dfda;
+  --soft: #ddf1ed;
+  --warm: #d45f28;
+}
+.camera .signature .sign {
+  background: var(--ink);
+  color: #ffd59b;
+}
+.camera .sceneButton {
+  background: none;
+  border: none;
+  padding-inline: 0;
+  font-family: Georgia, 'Songti TC', 'Noto Serif TC', serif;
+  font-size: 27px;
+  letter-spacing: 0.04em;
+}
+.camera .badge {
+  padding: 3px 10px;
+  border: 1px solid #b2c3bf;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.camera .dock {
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 30%, 422px);
+  align-items: start;
+}
+.finder {
+  overflow: hidden;
+}
+.viewer {
+  position: relative;
+  background: #195e75;
+}
+#photo {
+  width: 100%;
+  aspect-ratio: 1/0.56;
+  touch-action: none;
+  cursor: grab;
+}
+#photo:active {
+  cursor: grabbing;
+}
+.shutterLabel {
+  position: absolute;
+  inset: auto 15px 14px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shutterLabel span,
+.w3 .shutterLabel .square {
+  color: white;
+  font-size: 13px;
+  background: #0b253add;
+  backdrop-filter: blur(7px);
+  border: 1px solid #fff3;
+}
+.shutterLabel span {
+  border-radius: 9px;
+  padding: 6px 13px;
+  letter-spacing: 0.05em;
+}
+.w3 .shutterLabel .square {
+  pointer-events: auto;
+  border-radius: 50%;
+}
+.legendRow,
+.turn,
+.lower {
+  padding-inline: 20px;
+}
+.legendRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-block: 16px;
+}
+.landmarks {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+}
+.landmarks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 670;
+}
+.landmarks i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #71e8d2;
+  font: 750 13px var(--mono);
+}
+.landmarks span + span i {
+  background: #ffca71;
+}
+.dial > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+.dial b {
+  font-size: 16px;
+  color: var(--accent);
+}
+.dial input {
+  background: repeating-linear-gradient(90deg, #bcc8ca 0 1px, transparent 1px 2%) top / 100% 7px no-repeat;
+}
+.lower {
+  padding-bottom: 10px;
+}
+.camera .mapSide {
+  gap: 14px;
+}
+#plan {
+  width: 100%;
+  height: clamp(215px, 19.5vw, 296px);
+  border-radius: 14px;
+  cursor: crosshair;
+}
+.places {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 7px;
+}
+.w3 .places button {
+  font: 740 16px var(--mono);
+  padding: 7px;
+}
+.places button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: transparent;
+  color: white;
+}
+.hintBox {
+  display: grid;
+  gap: 7px;
+  background: var(--dim);
+  border-radius: 15px;
+  padding: 14px 16px;
+}
+.hintBox p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.hintBox .num {
+  color: var(--accent);
+  font-size: 16px;
+}
+.hintBox.success {
+  background: #d5f2de;
+}
+.underPhoto {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.camera .memo {
+  margin-top: 16px;
+}
+.camera .gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.camera .gallery button {
+  display: block;
+  padding: 0;
+  overflow: hidden;
+}
+.gallery button div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 15px;
+  text-align: left;
+}
+.gallery canvas {
+  width: 100%;
+  aspect-ratio: 1/0.56;
+}
+.camera #code {
+  font-size: 20px;
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 1050px) {
+  .camera .dock {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
+  .camera .mapSide {
+    gap: 10px;
+  }
+  .mapSide .actions {
+    gap: 6px;
+  }
+}
+@media (max-width: 960px) {
+  .camera .dock {
+    grid-template-columns: 1fr;
+  }
+  .camera .mapSide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 12px 20px;
+  }
+  .mapSide .between:first-child {
+    grid-column: 1/-1;
+  }
+  #plan {
+    grid-column: 1;
+    grid-row: 2/6;
+    height: 285px;
+    min-height: 0;
+  }
+  .camera .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .legendRow {
+    padding-block: 10px;
+  }
+}
+@media (max-width: 680px) {
+  .camera .dock {
+    gap: 11px;
+  }
+  .camera .mapSide {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #plan {
+    grid-row: auto;
+    min-height: 0;
+    height: 205px;
+  }
+  .camera .sceneButton {
+    font-size: 21px;
+    min-height: 34px;
+  }
+  .camera .titleRow {
+    gap: 5px;
+  }
+  .camera .titleRow > .seg {
+    width: 100%;
+  }
+  .camera .titleRow > .seg button {
+    flex: 1;
+    padding: 7px 3px;
+  }
+  .legendRow,
+  .turn,
+  .lower {
+    padding-inline: 12px;
+  }
+  .landmarks {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .landmarks i {
+    width: 21px;
+    height: 21px;
+  }
+  .lower {
+    padding-bottom: 4px;
+  }
+  .underPhoto {
+    display: grid;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .shutterLabel {
+    inset: auto 9px 8px;
+  }
+  .shutterLabel span {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+  .w3 .shutterLabel .square {
+    min-width: 38px;
+    height: 38px;
+    min-height: 38px;
+  }
+  .camera .gallery {
+    grid-template-columns: 1fr;
+  }
+  .camera .seg svg {
+    display: none;
+  }
+}

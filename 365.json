@@ -1,14 +1,35 @@
 {
-  "slug": "demo",
-  "name": { "zh-HK": "示範 App", "en": "Demo app" },
-  "tagline": { "zh-HK": "輸入一段文字，AI 逐字回應", "en": "Type something and the AI answers as it writes" },
-  "description": { "zh-HK": "365 App 範本的示範頁。", "en": "The demo page of the 365 app template." },
-  "audiences": ["teacher"],
-  "subjects": ["cross"],
-  "levels": ["primary", "secondary"],
-  "usesAi": true,
+  "slug": "camera-position",
+  "name": {
+    "zh-HK": "攝影師站在哪裏？",
+    "en": "Where Was the Camera?"
+  },
+  "tagline": {
+    "zh-HK": "轉動鏡頭，能否把鐘樓移到另一幢大樓背後？",
+    "en": "Can a turn of the lens put the clock tower behind a building?"
+  },
+  "description": {
+    "zh-HK": "沿海旁移動鏡頭、調整視角，再以地標方位、遠近和遮擋重建取景位置。用俯視圖驗證你的推論。",
+    "en": "Move along a harbour model, turn the lens and reconstruct a shot. Test bearings, relative size and occlusion in plan view."
+  },
+  "audiences": [
+    "teacher",
+    "student"
+  ],
+  "subjects": [
+    "stem",
+    "cross"
+  ],
+  "levels": [
+    "primary",
+    "secondary"
+  ],
+  "usesAi": false,
   "licence": "MIT",
-  "repoUrl": "https://github.com/evoke-AI-lab/365-app-template",
-  "author": "StarlingMind",
-  "screenshots": []
+  "repoUrl": "https://github.com/evoke-AI-lab/365-app-017-camera-position",
+  "author": "DD365",
+  "screenshots": [
+    "https://raw.githubusercontent.com/evoke-AI-lab/365-app-017-camera-position/main/catalogue/preview.webp"
+  ],
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-017-camera-position/main/catalogue/icon.png"
 }
