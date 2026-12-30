@@ -3,12 +3,8 @@
 export type Locale = 'zh-HK' | 'en'
 
 const zhHK = {
+  loading: '正在準備課堂材料…', loadFailed: '未能載入課堂材料，請檢查連線。', retry: '重新載入', needsJs: '請啟用 JavaScript 再試。',
   back: '返回 {brand}',
-  loading: '正在準備課堂材料…',
-  needsJs: '請啟用 JavaScript，再重新載入。',
-  loadFailed: '課堂材料未能載入。請檢查連線或重新由入口網站開啟。',
-  retry: '重新載入',
-  starter: '這是開發範本。請先完成實際活動及測試，再加入課堂目錄。',
   credit: 'AI 額度 剩 {percent}%',
   source: '在 GitHub 查看原始碼',
   newTab: '（在新分頁開啟）',
@@ -16,15 +12,19 @@ const zhHK = {
   send: '傳送',
   stop: '停止',
   answer: '回應',
-  creditExhausted: '免費額度已用完',
+  aiCheck: 'AI 可能會出錯，使用前請先核對。',
+  noCredit: '你現在沒有可用的 AI 額度',
+  creditPage: '查看你的額度和原因',
   copyApp: '你可以在 GitHub 複製這個 App，用自己的 AI 服務（網址、金鑰和模型）執行。',
   aiPaused: 'AI 暫時停用',
-  aiPausedWhy: '本網站這個月的免費 AI 預算已經用完，下個月會恢復。',
+  aiPausedWhy: '本網站這個月的 AI 預算已經用完，下個月會恢復。',
+  aiOff: '這裏尚未開通 AI。',
+  answerUnusable: 'AI 的回應不完整或不合用，請再試一次。',
   rateLimited: '太頻密，請稍後再試',
   usageUnavailable: '用量服務暫時未能使用，請稍後再試。',
   accountInactive: '這個帳戶已停用。',
   reload: '登入已過期，請重新載入頁面。',
-  invalidPrompt: '請輸入 1 至 4000 字。',
+  checkInput: '請檢查你輸入的內容：可能沒有填寫，或者太長。',
   error: '出現問題，請再試一次。',
   openFrom: '請由 {brand} 進入',
   openLink: '前往 {brand} 打開這個 App',
@@ -34,12 +34,8 @@ const zhHK = {
 export type Key = keyof typeof zhHK
 
 const en: Record<Key, string> = {
+  loading: 'Preparing the activity…', loadFailed: 'Check the connection and try again.', retry: 'Reload', needsJs: 'Enable JavaScript and try again.',
   back: 'Back to {brand}',
-  loading: 'Preparing the activity…',
-  needsJs: 'Enable JavaScript and reload the page.',
-  loadFailed: 'Could not load the activity. Check the connection or reopen it from the portal.',
-  retry: 'Reload',
-  starter: 'Development starter. Complete and test the activity before adding it to a class catalogue.',
   credit: 'AI credit {percent}% left',
   source: 'View the source on GitHub',
   newTab: ' (opens in a new tab)',
@@ -47,15 +43,19 @@ const en: Record<Key, string> = {
   send: 'Send',
   stop: 'Stop',
   answer: 'Answer',
-  creditExhausted: 'Your free AI credit is used up',
+  aiCheck: 'AI can be wrong. Check the answer before you use it.',
+  noCredit: 'You have no AI credit to use at the moment',
+  creditPage: 'See your credit, and why',
   copyApp: 'You can copy this app from GitHub and run it with your own AI service (its address, key and model).',
   aiPaused: 'AI is paused for now',
-  aiPausedWhy: 'This site\'s free AI budget for this month is used up; it comes back next month.',
+  aiPausedWhy: 'This site\'s AI budget for this month is used up; it comes back next month.',
+  aiOff: 'AI is not switched on here yet.',
+  answerUnusable: 'The AI\'s answer was incomplete or could not be used. Please try again.',
   rateLimited: 'Too many requests. Please try again shortly.',
   usageUnavailable: 'The usage service is not available at the moment. Please try again shortly.',
   accountInactive: 'This account is not active.',
   reload: 'Your session has expired. Please reload the page.',
-  invalidPrompt: 'Please type between 1 and 4000 characters.',
+  checkInput: 'Please check what you entered: something is missing or too long.',
   error: 'Something went wrong. Please try again.',
   openFrom: 'Please open this app from {brand}',
   openLink: 'Open this app from {brand}',
@@ -78,481 +78,77 @@ export function t(locale: Locale, key: Key, values: Record<string, string> = {})
   return messages[locale][key].replace(/\{(\w+)\}/g, (m, name: string) => values[name] ?? m)
 }
 
-// Classroom interface. Question data is in the activity folder.
-export const classroomTexts: Record<string,Record<Locale,string>> = {
-  "k66e559ab12b0": {
-    "zh-HK": "關閉",
-    "en": "Close"
-  },
-  "kdbf2f1a0fb32": {
-    "zh-HK": "已建立工作檔，可在本作品重新開啟。",
-    "en": "Open the saved file here to resume."
-  },
-  "k5902114c52bf": {
-    "zh-HK": "載入工作檔",
-    "en": "Open project"
-  },
-  "k636f4f38bd61": {
-    "zh-HK": "載入後會取代目前的進度。如要保留，請先下載原有工作檔。",
-    "en": "Opening this file replaces this session. Save your current work first if you want to keep it."
-  },
-  "k97dd8d6de73f": {
-    "zh-HK": "先儲存",
-    "en": "Save first"
-  },
-  "k1800e4dbf3b7": {
-    "zh-HK": "取消",
-    "en": "Cancel"
-  },
-  "k454e67ce328c": {
-    "zh-HK": "載入",
-    "en": "Open"
-  },
-  "k4caa36f5d05c": {
-    "zh-HK": "已載入工作檔。",
-    "en": "Project opened."
-  },
-  "kdf10c5d6c7b4": {
-    "zh-HK": "這份檔案不適用。請選擇本作品匯出的工作檔。",
-    "en": "Choose a valid file previously saved from this activity."
-  },
-  "kc65c933569a5": {
-    "zh-HK": "作品與顯示",
-    "en": "Work and display"
-  },
-  "k559de1991d13": {
-    "zh-HK": "匯出圖卡",
-    "en": "Export a card"
-  },
-  "k89fa1b6c7de2": {
-    "zh-HK": "下載工作檔",
-    "en": "Save project"
-  },
-  "kade0b2af36a6": {
-    "zh-HK": "開啟工作檔",
-    "en": "Open project"
-  },
-  "k9901af49ec96": {
-    "zh-HK": "教師手記與資料來源",
-    "en": "Teaching notes and sources"
-  },
-  "k8ab674115cc3": {
-    "zh-HK": "退出全螢幕",
-    "en": "Exit full screen"
-  },
-  "kf46fc0c3957d": {
-    "zh-HK": "全螢幕",
-    "en": "Full screen"
-  },
-  "kf5acf9a9eed1": {
-    "zh-HK": "重新開始",
-    "en": "Start over"
-  },
-  "ka09f973fdea4": {
-    "zh-HK": "活動內容只在這一頁處理。離開前請另存工作檔，在共用裝置上使用後請關閉分頁。",
-    "en": "All activity data stays on this page. Save before leaving. Close the tab on a shared device."
-  },
-  "k8f3710caaef7": {
-    "zh-HK": "教師手記",
-    "en": "Teaching notes"
-  },
-  "k1017c63cd0b2": {
-    "zh-HK": "資料來源",
-    "en": "References"
-  },
-  "kfede16efe167": {
-    "zh-HK": "作品圖卡",
-    "en": "Your card"
-  },
-  "k46f9544fda95": {
-    "zh-HK": "下載圖卡",
-    "en": "Save PNG"
-  },
-  "k62ad7f590e2b": {
-    "zh-HK": "列印",
-    "en": "Print"
-  },
-  "k52e42641d4e4": {
-    "zh-HK": "分享",
-    "en": "Share"
-  },
-  "k1ab23415058a": {
-    "zh-HK": "工作檔",
-    "en": "Project"
-  },
-  "kf380772ecfb4": {
-    "zh-HK": "分享前請核對畫面及文字，避免包含個人資料。",
-    "en": "Check the picture and text for personal details before sharing."
-  },
-  "kab10523f10ed": {
-    "zh-HK": "可先下載，再傳送圖卡。",
-    "en": "Download the card to share it."
-  },
-  "kfd22e67bd4fb": {
-    "zh-HK": "暫時未能匯出，請再試一次。",
-    "en": "Could not export. Please try again."
-  },
-  "kef8921a9b938": {
-    "zh-HK": "教師手記",
-    "en": "Notes"
-  },
-  "kabe77e262114": {
-    "zh-HK": "活動",
-    "en": "Activities"
-  },
-  "k003afa5c8d12": {
-    "zh-HK": "匯出",
-    "en": "Export"
-  },
-  "kdc927c5c41c8": {
-    "zh-HK": "更多選項",
-    "en": "More"
-  },
-  "k8955ba2df942": {
-    "zh-HK": "此裝置未能切換全螢幕。",
-    "en": "Full screen is unavailable."
-  },
-  "ke9a6c94317f8": {
-    "zh-HK": "重新開始？",
-    "en": "Start over?"
-  },
-  "kfe2b2612ed6d": {
-    "zh-HK": "這次活動的紀錄將會清除。",
-    "en": "This clears the current activity."
-  },
-  "k5361a631d5d8": {
-    "zh-HK": "日光",
-    "en": "Day"
-  },
-  "k36e061a5c807": {
-    "zh-HK": "黃昏",
-    "en": "Dusk"
-  },
-  "k7717b5d8aab0": {
-    "zh-HK": "藍調",
-    "en": "Twilight"
-  },
-  "kb8fb472835d4": {
-    "zh-HK": "尖沙咀",
-    "en": "Tsim Sha Tsui"
-  },
-  "k57afecb274fb": {
-    "zh-HK": "港島北岸",
-    "en": "HK Island"
-  },
-  "k103be3641c0a": {
-    "zh-HK": "先選機位，再左右拖動景觀，讓兩個地標靠近虛線圓圈。",
-    "en": "Choose a station. Drag the view sideways to bring both landmarks into their dashed rings."
-  },
-  "kc875b84a72df": {
-    "zh-HK": "兩個地標都吻合。按這組證據，可接受的機位有 ",
-    "en": "Both landmarks fit. The acceptable stations are "
-  },
-  "k09847d381f18": {
-    "zh-HK": "。還需要哪個地標才能排除另一個位置？",
-    "en": ". Which third landmark would distinguish them?"
-  },
-  "kc34e983abf8e": {
-    "zh-HK": "兩個地標的左右次序不同。試移動機位。",
-    "en": "The landmarks are in reverse order. Try a different station."
-  },
-  "k28e7f3d13d2f": {
-    "zh-HK": "地標之間的夾角太大。",
-    "en": "The angle between the two landmarks is too large. "
-  },
-  "k821c1d86aee6": {
-    "zh-HK": "地標之間的夾角太小。",
-    "en": "The angle between the two landmarks is too small. "
-  },
-  "ked480fb306d9": {
-    "zh-HK": "單靠轉動鏡頭不能改變夾角。",
-    "en": "Turning the camera alone cannot change this angle."
-  },
-  "kb0b47cfafb87": {
-    "zh-HK": "嘗試順時針轉動鏡頭。",
-    "en": "Turn the lens clockwise."
-  },
-  "ka189f2170de3": {
-    "zh-HK": "嘗試逆時針轉動鏡頭。",
-    "en": "Turn the lens anticlockwise."
-  },
-  "kca1d0b8ee5af": {
-    "zh-HK": "左右位置已接近。再比較屋頂的高度，嘗試另一個機位。",
-    "en": "Nearly aligned. Compare heights from another station."
-  },
-  "kd6a9fda2fae2": {
-    "zh-HK": "模型取景",
-    "en": "Model"
-  },
-  "kd6f7f606c375": {
-    "zh-HK": "題圖",
-    "en": "Target"
-  },
-  "k34c1434d41fa": {
-    "zh-HK": "我的鏡頭",
-    "en": "Camera"
-  },
-  "k973089e3928e": {
-    "zh-HK": "疊圖",
-    "en": "Compare"
-  },
-  "k16da33692dc7": {
-    "zh-HK": "取景畫面，拖動或按方向鍵轉鏡",
-    "en": "Viewfinder. Drag or use arrow keys to turn."
-  },
-  "kbac952d459cd": {
-    "zh-HK": "地標標記",
-    "en": "Landmark markers"
-  },
-  "k5d163a5fc732": {
-    "zh-HK": "逆時針一度",
-    "en": "Turn left 1°"
-  },
-  "kfc0bce53b2d5": {
-    "zh-HK": "方向角",
-    "en": "Bearing"
-  },
-  "kb9f32956b9a5": {
-    "zh-HK": "順時針一度",
-    "en": "Turn right 1°"
-  },
-  "k43318a2edfb7": {
-    "zh-HK": "方格北為 0°，順時針增加。",
-    "en": "Clockwise from grid north."
-  },
-  "k83fc86bf4b5b": {
-    "zh-HK": "重設鏡頭",
-    "en": "Re-centre"
-  },
-  "k289d435bcee9": {
-    "zh-HK": "選擇機位",
-    "en": "Set the camera"
-  },
-  "k81fedf94e0ab": {
-    "zh-HK": "自訂題目",
-    "en": "Create a shot"
-  },
-  "kff77b220ec02": {
-    "zh-HK": "題已完成",
-    "en": "solved"
-  },
-  "k599cff9166b8": {
-    "zh-HK": "機位及地標俯視圖",
-    "en": "Plan of stations and landmarks"
-  },
-  "k96b0bef1f198": {
-    "zh-HK": "地標",
-    "en": "Mark"
-  },
-  "k2c9d296abdad": {
-    "zh-HK": "水平視角",
-    "en": "Field of view"
-  },
-  "k653c6f73b024": {
-    "zh-HK": "用這個鏡頭出題",
-    "en": "Set challenge"
-  },
-  "k2773c21b52e6": {
-    "zh-HK": "地標夾角",
-    "en": "Angle between"
-  },
-  "k79116f038299": {
-    "zh-HK": "對準 1",
-    "en": "Aim at 1"
-  },
-  "k339c263f574a": {
-    "zh-HK": "核對機位",
-    "en": "Check shot"
-  },
-  "k7fbfd6a3ef35": {
-    "zh-HK": "下一個景觀",
-    "en": "Next scene"
-  },
-  "kee6160cf8130": {
-    "zh-HK": "虛擬觀察點 · 並非實地照片",
-    "en": "Virtual cameras · simulated scenes"
-  },
-  "kaacdcbe9b651": {
-    "zh-HK": "哪個機位可以排除？",
-    "en": "Which station can you rule out?"
-  },
-  "ka0256c1f039f": {
-    "zh-HK": "匯出判讀卡",
-    "en": "Save evidence"
-  },
-  "k7ef834196aa7": {
-    "zh-HK": "我先比較左右次序，再看……",
-    "en": "I compared the order first, then…"
-  },
-  "k5fae6e59b0cc": {
-    "zh-HK": "排除理由",
-    "en": "Reason"
-  },
-  "k113390200c1f": {
-    "zh-HK": "維港取景冊",
-    "en": "Harbour views"
-  },
-  "k507e3bfdf913": {
-    "zh-HK": "輸入題號",
-    "en": "Enter code"
-  },
-  "kaa412206a532": {
-    "zh-HK": "題圖",
-    "en": "TARGET"
-  },
-  "k4d4f4224b252": {
-    "zh-HK": "左為題圖 · 拖動分界",
-    "en": "Target left · Drag divider"
-  },
-  "kc97cbe3779c9": {
-    "zh-HK": "機位 ",
-    "en": "CAM "
-  },
-  "k503b077923c5": {
-    "zh-HK": "夾角 ",
-    "en": "Gap "
-  },
-  "k2f99d2e092ef": {
-    "zh-HK": "兩個標記已在取景範圍內。",
-    "en": "Both markers are in frame."
-  },
-  "kcb31ee91e1c4": {
-    "zh-HK": "選兩個不同地標，並把它們的頂部移入畫面。",
-    "en": "Choose different landmarks. Fit both tops inside the frame."
-  },
-  "k8bd64e0afcd6": {
-    "zh-HK": "把題號交給同學",
-    "en": "Give this code to a partner"
-  },
-  "kd1a558df4a09": {
-    "zh-HK": "題號",
-    "en": "Code"
-  },
-  "k617ca4a0f785": {
-    "zh-HK": "在另一部裝置開啟「取景冊」，按「輸入題號」。亦可在這裏交給下一位同學。",
-    "en": "Use Enter code in the album on another device, or hand over this one."
-  },
-  "kd48a9fbd98d5": {
-    "zh-HK": "交給同學挑戰",
-    "en": "Pass to a partner"
-  },
-  "kac150f0d638b": {
-    "zh-HK": "輸入題號",
-    "en": "Enter a code"
-  },
-  "k39f665995d3f": {
-    "zh-HK": "開始",
-    "en": "Start"
-  },
-  "k90be09c4f8fd": {
-    "zh-HK": "請核對完整題號及兩個地標。",
-    "en": "Check the code and the two landmarks."
-  },
-  "k992c5a61cf8e": {
-    "zh-HK": "請先把兩個地標移入畫面。",
-    "en": "Move both landmarks into frame first."
-  },
-  "kc6341bed543e": {
-    "zh-HK": "重建這個鏡頭",
-    "en": "Recreate this view"
-  },
-  "k922065fd0790": {
-    "zh-HK": "攝影師的視線",
-    "en": "Lines of sight"
-  },
-  "k03942df9e87f": {
-    "zh-HK": "任務",
-    "en": "Task"
-  },
-  "k83710dc050eb": {
-    "zh-HK": "哪兩條視線能夠重建這幅圖？在取景冊輸入題號，再試着排除一個機位。",
-    "en": "Enter this code. Recreate the lines of sight and rule out one station."
-  },
-  "k1242ef5217cf": {
-    "zh-HK": "判讀",
-    "en": "Comparison"
-  },
-  "k67feef4d2d36": {
-    "zh-HK": "尚未核對",
-    "en": "Unchecked"
-  },
-  "kd6feaba0f97b": {
-    "zh-HK": "地標夾角",
-    "en": "Angles"
-  },
-  "kc6f3c95953b8": {
-    "zh-HK": "題圖 ",
-    "en": "Target "
-  },
-  "kaf2de1b7ace8": {
-    "zh-HK": "我的鏡頭 ",
-    "en": "My view "
-  },
-  "k74a95a345ee3": {
-    "zh-HK": "排除理由",
-    "en": "My evidence"
-  },
-  "k448deccb70c3": {
-    "zh-HK": "示意模型，機位及光影為虛擬設定，並非實地拍攝。",
-    "en": "Modelled viewpoints and lighting. This is a simulation."
-  },
-  "k8cc7c045eb88": {
-    "zh-HK": "在維港模型重建取景位置。比較兩個地標的左右次序、夾角和畫面高度。",
-    "en": "Reconstruct a harbour view using order, angular separation and height in the frame."
-  },
-  "kab7ea7d9900a": {
-    "zh-HK": "選點",
-    "en": "Choose a station"
-  },
-  "kb310c6b38f1a": {
-    "zh-HK": "先看題圖，再在俯視圖選擇 A 至 F。看兩條視線之間的夾角，試排除一個機位。",
-    "en": "Read the target, then choose A to F in the plan. Use the angle between the rays to eliminate one station."
-  },
-  "k341b2fd6ebb7": {
-    "zh-HK": "對準",
-    "en": "Align"
-  },
-  "k1c1c422a3f68": {
-    "zh-HK": "按「對準 1」匹配第一個地標的水平位置，觀察第二個地標仍相差多遠。轉鏡不會改變兩個地標相對機位的夾角。",
-    "en": "Use Aim at 1 to align the first landmark horizontally. Inspect the second. Panning alone preserves the angle between their rays."
-  },
-  "k4740e749290d": {
-    "zh-HK": "質疑",
-    "en": "Question"
-  },
-  "kcb34b66a5de6": {
-    "zh-HK": "疊圖並拖動分界。同時符合兩個地標的機位可能多於一個。換一個地標出題，看看有否改善。",
-    "en": "Drag the comparison divider. More than one station may fit the two markers. Create a challenge using another landmark."
-  },
-  "kc366752edadd": {
-    "zh-HK": "如何判定吻合？",
-    "en": "What counts as a match?"
-  },
-  "k68ff96ae7b89": {
-    "zh-HK": "按方格方位和針孔投影計算。固定水平視角及相機高度。兩個標記的水平偏差各小於畫寬 3%，垂直偏差各小於畫寬 2.2%，並落在可見範圍，才算吻合。核對時同時檢查其他機位。",
-    "en": "The lens and camera height are fixed. Each visible point must be within 3% of image width horizontally and 2.2% of width vertically under a pinhole projection. Other stations are checked too."
-  },
-  "k7f5262bafe4d": {
-    "zh-HK": "地標以香港方格網座標為基礎，建築外觀、光影、船隻及機位均經簡化。線索是兩個模型標記的位置，不以插畫遮擋作實景證據。沒有取得相片或裝置位置。",
-    "en": "Based on HK Grid positions. Building shapes, lighting, vessels and virtual stations are illustrative. The evidence consists of two projected markers. This does not identify real photos or track devices."
-  },
-  "k77e915dc7217": {
-    "zh-HK": "重建鏡頭",
-    "en": "Recreate"
-  },
-  "k84308fcfa60d": {
-    "zh-HK": "取景冊",
-    "en": "Album"
-  },
-  "k09266fee8a03": {
-    "zh-HK": "我來出題",
-    "en": "Create"
-  }
-}
-
 // The two languages of the shared desk and the authored task prompts.
 export const dd365Texts = {
   'zh-HK': {
+    leadIn: '課堂安排',
+    clarify: '學生卡住時',
+    exitCheck: '離堂前',
+    planExtra: '按時長帶領、追問及評估',
+    overlayTrial: '開啟疊圖實驗',
+    notebookName: '我的練習',
+    bookName: '插圖冊',
+    practiceHint: '插圖冊與練習答案分開儲存。核對和解析不會傳給老師。',
+    numberScope: '派題會帶入這組數值。筆畫、練習和答案不會傳送。',
+    customActivity: '按題目所示的數值推算，只改一項數值再比較。',
+    storyName: '紙偶故事',
+    filmName: '剪接室電影',
+    storySeparate: '故事和電影分開儲存。請返回相應的片場開啟作品。',
+    alsoOpen: '還有另一份作品未儲存',
+    evidenceFull: '證據欄空間不足。請先縮短原有文字。',
+    useReading: '帶入這次觀察',
+    quick: '回答',
+    lab: '探究',
+    labTitle: '我的探究',
+    lessonPlan: '教師教案',
+    planPrint: '預覽及下載教案',
+    coaching: '帶領方法',
+    tryLocal: '另開學生頁試做',
+    openPrompt: '回到題目',
+    drafts: '尚未儲存的回答',
+    myTask: '老師的題目',
+    otherStep: '切換題目',
+    optional: '選填',
+    moreEvidence: '補充做法和證據',
+    returnFile: '請經老師指定的渠道交回這份 PDF。',
+    checkProject: '請到「下載項目」查看最新的作品檔。若已取消，請重新儲存。',
+    checkResponse: '請先在「下載項目」找到這份功課 PDF。取消了下載？請再試一次。',
+    confirmed: '已找到作品檔',
+    confirmPdf: '已找到這份 PDF',
+    stillWorking: '尚未儲存',
+    checked: '已確認保留這個版本。',
+    returnNotice: '請將這份 PDF 交給老師。',
+    noAuto: '離開前請儲存進度。下次按「開啟舊作」選取作品檔。',
+    privateReturn: '只會下載這一題的回答。其他題目的草稿保留在本頁。',
+    startHere: '開始試驗',
+    labWrite: '記下發現',
+    typeGame: '遊戲',
+    typeStudio: '創作實驗',
+    typeTool: '學習工具',
+    typeLab: '探究實驗室',
+    caseLabel: '題號',
+    answersOnly: '作品和功課分開儲存。',
+    checkEdit: '這份回答有新改動，請重新下載。',
+    again: '稍後確認',
+    reviewOnly: '這份功課只供閱讀比較。',
+    privateSave: '作品檔留給自己，下次可在這裏繼續。',
+    pendingHint: '尚有未儲存的內容。離開前請保留最新版本。',
+    typedTask: '以下是舊作的題目，活動畫面維持不變。',
+    outOfStep: '另一個題目',
+    legacyPrompt: '舊作沒有題目。開啟後請核對目前題目。',
+    assignmentNote: '學生頁會固定顯示這一步。投影轉頁不會替學生更改功課。',
+    previewTitle: '列印預覽',
+    printBack: '返回',
+    saveHTML: '下載 HTML',
+    noPrint: '未能開啟列印視窗。請直接下載 PDF。',
+    printHint: '可直接下載圖像版 PDF。如需選取文字，請下載 HTML 或使用系統列印。',
+    systemPrint: '系統列印',
+    savePDF: '下載 PDF',
+    pdfError: '未能建立 PDF。請下載 HTML，以瀏覽器開啟後列印。',
+    moveHere: '轉至本頁',
+    moveHint: '將投影移至本頁，保留步驟、計時及筆畫。',
+    circleTopic: '預設課題 · 圓與直線（弦長）',
+    presetScope: '按目前題號的原始設定派題。自訂數值、筆畫和學生答案會留在本頁。',
     graphics: '繪圖方式',
     flat: '另開輕量版',
     depth: '另開立體版',
@@ -576,7 +172,7 @@ export const dd365Texts = {
     disabled: '目前沒有可以復原的步驟。',
     original: '原有工具',
     files: '檔案',
-    desk: '教學',
+    desk: '教師備課',
     close: '關閉',
     return: '返回活動',
     done: '完成',
@@ -585,9 +181,9 @@ export const dd365Texts = {
     frameOnly: '課堂工具已切換為繁體中文，原有教材保留原文。',
     fullLang: '已切換至繁體中文。',
     room: '教師桌',
-    plan: '備課',
+    plan: '教案',
     send: '派題',
-    review: '看回應',
+    review: '看功課',
     team1: '個人',
     team2: '二人一組',
     team3: '小組',
@@ -621,7 +217,7 @@ export const dd365Texts = {
     question: '本節問題',
     penHint: '在題目上畫線，或點選起點和終點。切換步驟後可返回查看。',
     presentHint: '投影只顯示預設題目和課堂筆畫。請在返回教學頁前停止分享螢幕。',
-    blocked: '視窗未能開啟。請選「在本頁投影」。',
+    blocked: '視窗未能開啟。請選「投影題目」在本頁投影。',
     onPage: '結束後返回本頁活動。',
     showWork: '示範目前作品',
     showWorkHint: '這會顯示作品現有內容。請先檢查姓名、相片和答案。',
@@ -629,63 +225,67 @@ export const dd365Texts = {
     more: '教學提示與資料',
     expected: '學習成果',
     check: '課前留意',
-    choose: '選擇開場步驟',
-    handout: '下載任務紙',
-    print: '列印或另存 PDF',
+    choose: '指定學生步驟',
+    handout: '另存網頁版任務紙',
+    print: '預覽任務紙與 PDF',
     assignBody: '學生開啟後會看見所選步驟，然後進入相同的活動示例。',
     link: '複製題目連結',
     qr: '學生題目二維碼',
-    noLink: '這個版本只在本機使用。請投影題目或下載任務紙交給學生。',
-    noState: '連結只包含預設步驟，不會傳送目前作品、姓名或答案。學生仍須有權使用學校入口。',
+    noLink: '本機版可另開學生頁試做，或下載任務紙。其他裝置請使用學校入口。',
+    noState: '只分享活動、題號和步驟。學生不會看到這裏的作品或回答。',
     copied: '已複製題目連結。',
     selectLink: '請複製已選取的網址。',
     openTask: '開始活動',
     safety: '不含作答資料',
-    taskHint: '活動後，在「檔案」開啟「學習卡」，寫下自己的發現。',
-    filesTitle: '作品與學習卡',
-    work: '目前作品',
-    continue: '繼續編輯',
-    save: '下載工作檔',
-    open: '開啟工作檔',
-    solo: '課堂紀錄',
-    card: '學習卡',
-    cardHint: '寫下觀察，下載後交給老師。',
-    fileHint: '工作檔和學習卡用途不同。離開前請另存所需檔案。',
-    noFile: '目前畫面可另存學習卡。',
-    tip: '只保留在這個分頁，不會自動交給老師。',
-    safe: '毋須填寫姓名。請避免寫入個人資料。',
-    a0: '我的想法',
-    a1: '我做了甚麼',
-    a2: '我的證據',
-    ph0: '我原先認為……',
-    ph1: '我改動了……',
-    ph2: '我觀察到……因此……',
-    openCard: '開啟學習卡',
-    downloadCard: '下載學習卡',
-    printCard: '列印學習卡',
-    workCard: '交給老師的檔案為 .dd365card。原有作品請另存工作檔。',
-    nothing: '請先寫下一項觀察。',
-    wrong: '這份學習卡不適用。請核對作品編號、活動和檔案內容。',
-    replace: '用檔案取代現有學習卡？',
-    replaceHint: '目前這張學習卡的內容將會被取代，課堂作品維持不變。',
+    taskHint: '先完成活動，再按「回答」寫下發現。下載功課 PDF 後，按老師指定的方法交回。',
+    filesTitle: '我的作品與功課',
+    work: '匯出作品',
+    continue: '留給自己，下次繼續',
+    save: '儲存進度',
+    open: '開啟舊作',
+    solo: '交給老師',
+    card: '回答與交功課',
+    cardHint: '看題目，寫下發現，下載功課 PDF。',
+    fileHint: '作品檔可在這裏重新編輯，可能包含私人資料。功課 PDF 只收錄題目和回答。',
+    noFile: '這個活動可下載書面回答。',
+    tip: '本頁不會自動儲存或交功課。',
+    safe: '請勿填寫姓名或個人資料。',
+    a0: '我的回答',
+    a1: '我怎樣試',
+    a2: '我看到的證據',
+    ph0: '我認為……因為……',
+    ph1: '我試過……',
+    ph2: '我看到……',
+    openCard: '開啟之前的回答',
+    downloadCard: '下載功課 PDF',
+    printCard: '預覽',
+    workCard: '請自行將原來的 PDF 交給老師。它不包含相片、錄音或可編輯的作品。',
+    numberedCard: 'Safari 加上編號的副本（如 .dd365card-2）可直接開啟，毋須改名。',
+    nothing: '請先寫下你的回答。',
+    wrong: '請選取本活動下載的功課 PDF 或舊版回答檔。',
+    replace: '取代這一題的回答？',
+    replaceHint: '未儲存的文字將被取代。其他題目和作品不會改變。',
     confirm: '確認取代',
     ready: '已建立下載，請檢查下載資料夾。',
-    opened: '已開啟本作品的學習卡。',
-    reviewTitle: '比較同一題的回應',
-    collect: '開啟學生學習卡',
-    moreCards: '加入學習卡',
-    how: '請學生從「檔案」下載學習卡，經學校原有渠道交回。可一次選取多份檔案，在本機並排閱讀。',
-    accepts: '只讀取本活動的 .dd365card，每次課堂最多 50 份。關閉分頁後清除。',
+    opened: '已開啟回答。',
+    reviewStudents: '比較學生的回答',
+    unrecordedPrompt: '這份舊作沒有記錄題目。',
+    restoreStepHint: '將開啟以下題目和回答。活動畫面維持不變。',
+    reviewTitle: '比較學生的回答',
+    collect: '開啟學生功課',
+    moreCards: '再加入',
+    how: '學生按「回答」下載功課 PDF，經學校原有渠道交回。可直接閱讀 PDF，或一次選取多份在這裏比較。',
+    accepts: '可讀取本活動的原始功課 PDF 和舊版回答檔，最多 50 份。列印或轉存後的 PDF 只能閱讀。關閉分頁後清除。',
     loaded: '已讀取',
     omit: '未能加入',
-    badGroup: '只接受本活動的有效學習卡。請核對檔案、大小和數量。',
+    badGroup: '請核對活動和檔案。每次最多 50 份，請使用原始功課 PDF。',
     clearGroup: '清除這批回應',
     areYouSure: '從本頁清除全部回應？',
     stillThere: '原來下載的檔案不會刪除。',
     clear: '清除',
     blank: '未填寫',
     side: '選兩份並排閱讀',
-    response: '學習卡',
+    response: '回答',
     prevCard: '上一份',
     nextCard: '下一份',
     error: '這個操作暫時未能使用，請查看原有工具。',
@@ -697,7 +297,7 @@ export const dd365Texts = {
     guide: '操作說明',
     shortcuts: '投影時可用左右鍵轉頁、空白鍵計時、P 鍵畫線、Esc 鍵離開。',
     fileClass: '下載及分享',
-    report: '學習卡摘要',
+    report: '功課摘要',
     take: '用此步驟開始',
     join: '學生預覽',
     manual: '返回教師桌',
@@ -706,6 +306,74 @@ export const dd365Texts = {
     tag: '課堂',
   },
   en: {
+    leadIn: 'How to run it',
+    clarify: 'If pupils get stuck',
+    exitCheck: 'Before pupils leave',
+    planExtra: 'Pacing, prompts and assessment',
+    overlayTrial: 'Open overlay experiment',
+    notebookName: 'My practice',
+    bookName: 'Diagram book',
+    practiceHint: 'Save diagram books and practice answers separately. Checking and explanations stay private.',
+    numberScope: 'The task includes these values. Drawings, practice and answers stay private.',
+    customActivity: 'Use the values on this question. Change one variable at a time.',
+    storyName: 'Puppet story',
+    filmName: 'Edited film',
+    storySeparate: 'Save the story and edited film separately. Open each in the studio where you made it.',
+    alsoOpen: 'Another project still needs saving',
+    evidenceFull: 'Shorten your existing evidence to make room.',
+    useReading: 'Include this observation',
+    quick: 'Answer',
+    lab: 'Explore',
+    labTitle: 'My investigation',
+    lessonPlan: 'Teaching plan',
+    planPrint: 'Preview lesson plan',
+    coaching: 'How to lead',
+    tryLocal: 'Try in a student tab',
+    openPrompt: 'Back to question',
+    drafts: 'Unsaved responses',
+    myTask: 'My task',
+    otherStep: 'Change question',
+    optional: 'Optional',
+    moreEvidence: 'Add method and evidence',
+    returnFile: 'Return this PDF through your usual school channel.',
+    checkProject: 'Check Downloads for the latest project. Save again if you cancelled.',
+    checkResponse: 'Find this PDF in Downloads. If you cancelled, try again.',
+    confirmed: 'I found the file',
+    confirmPdf: 'I found the PDF',
+    stillWorking: 'Unsaved',
+    checked: 'This copy is confirmed.',
+    returnNotice: 'Now send the file to your teacher.',
+    noAuto: 'Save before leaving. Use Open project next time.',
+    privateReturn: 'Only this question is downloaded. Other drafts stay in the tab.',
+    startHere: 'Try it',
+    labWrite: 'Record a finding',
+    typeGame: 'Game',
+    typeStudio: 'Creative studio',
+    typeTool: 'Learning tool',
+    typeLab: 'Learning lab',
+    caseLabel: 'Case',
+    answersOnly: 'Project and response are saved separately.',
+    checkEdit: 'The response changed. Download a new copy.',
+    again: 'Later',
+    reviewOnly: 'Review only.',
+    privateSave: 'Keep the project file for your next visit.',
+    pendingHint: 'Save your latest changes before leaving.',
+    typedTask: 'Showing the prompt from a saved response. The activity stays as it was.',
+    outOfStep: 'Different question',
+    legacyPrompt: 'This old file has no question. Verify the current task after opening.',
+    assignmentNote: 'Student tabs keep the assigned step when the board advances.',
+    previewTitle: 'Print preview',
+    printBack: 'Back',
+    saveHTML: 'Save HTML',
+    noPrint: 'Could not open a print dialog. Save the PDF instead.',
+    printHint: 'The PDF is an image. For selectable text, save HTML or use system print.',
+    systemPrint: 'Print',
+    savePDF: 'Save PDF',
+    pdfError: 'Could not create a PDF. Open the saved HTML in a browser to print it.',
+    moveHere: 'Move here',
+    moveHint: 'Move the board here with its step, timer and marks.',
+    circleTopic: 'Preset · Circle and line (chord length)',
+    presetScope: 'Assigns the original case. Custom values, drawing and responses stay here.',
     graphics: 'Rendering',
     flat: 'Open a lighter view',
     depth: 'Open the 3D view',
@@ -729,7 +397,7 @@ export const dd365Texts = {
     disabled: 'There is nothing to undo yet.',
     original: 'Original tools',
     files: 'Files',
-    desk: 'Teach',
+    desk: 'For teachers',
     close: 'Close',
     return: 'Back to activity',
     done: 'Done',
@@ -774,7 +442,7 @@ export const dd365Texts = {
     question: 'Lesson question',
     penHint: 'Draw, or tap two endpoints. Your marks stay with this step.',
     presentHint: 'The board shows preset prompts and marks only. Stop sharing before you return to the desk.',
-    blocked: 'Window unavailable. Choose Present here.',
+    blocked: 'Window unavailable. Choose Present to use this page.',
     onPage: 'Return to this activity after presenting.',
     showWork: 'Show current work',
     showWorkHint: 'The current work will be visible. Check names, photos and answers first.',
@@ -783,56 +451,60 @@ export const dd365Texts = {
     expected: 'Outcome',
     check: 'Before class',
     choose: 'Start at',
-    handout: 'Save task sheet',
-    print: 'Print or save PDF',
+    handout: 'Save HTML sheet',
+    print: 'Preview task sheet',
     assignBody: 'Students see the chosen prompt, then enter the same example.',
     link: 'Copy task link',
     qr: 'Student task QR code',
-    noLink: 'This version is local. Present the prompt or give students the task sheet.',
-    noState:
-      'Links contain a preset step only. No session, names or answers are sent. Students need access to the site.',
+    noLink: 'Try a student tab or save a sheet here. Use the school site on other devices.',
+    noState: 'Only the activity, case and step are shared. Work and responses stay private.',
     copied: 'Link copied.',
     selectLink: 'Copy the selected address.',
     openTask: 'Start activity',
     safety: 'No responses included',
-    taskHint: 'After the activity, open Response card in Files to record a finding.',
-    filesTitle: 'Work and responses',
-    work: 'Current work',
-    continue: 'Keep editing',
-    save: 'Save project',
+    taskHint: 'Try the activity, then open Answer. Download your PDF and return it as instructed.',
+    filesTitle: 'My work',
+    work: 'Export work',
+    continue: 'Continue later',
+    save: 'Save progress',
     open: 'Open project',
-    solo: 'Class record',
-    card: 'Response card',
-    cardHint: 'Record a finding and give the file to your teacher.',
-    fileHint: 'Projects and response cards are separate. Save what you need before leaving.',
-    noFile: 'Save a response card for this activity.',
-    tip: 'Kept in this tab only. Nothing is sent automatically.',
-    safe: 'No name needed. Leave out personal details.',
-    a0: 'My prediction',
+    solo: 'For my teacher',
+    card: 'My response',
+    cardHint: 'Read the question, respond and save a PDF.',
+    fileHint: 'Projects may contain private media. Response PDFs include only the question and your answers.',
+    noFile: 'You can download a written response.',
+    tip: 'No autosave or automatic submission.',
+    safe: 'Leave out names and personal details.',
+    a0: 'My answer',
     a1: 'What I tried',
     a2: 'My evidence',
-    ph0: 'At first I thought…',
-    ph1: 'I changed…',
-    ph2: 'I noticed… so…',
-    openCard: 'Open response',
-    downloadCard: 'Save response',
-    printCard: 'Print response',
-    workCard: 'Give the .dd365card file to your teacher. Save the project separately.',
-    nothing: 'Add one observation first.',
-    wrong: 'This card cannot be used here. Check the activity and the file.',
-    replace: 'Replace this response with the selected file?',
-    replaceHint: 'Only the response card will be replaced. Your activity stays intact.',
+    ph0: 'I think … because …',
+    ph1: 'I tried …',
+    ph2: 'I observed …',
+    openCard: 'Open a response',
+    downloadCard: 'Download PDF',
+    printCard: 'Preview',
+    workCard: 'Return the original PDF yourself. It contains no project, photos or voice recordings.',
+    numberedCard: 'You can open numbered Safari copies such as .dd365card-2 without renaming them.',
+    nothing: 'Write your answer first.',
+    wrong: 'Choose a response PDF or legacy response from this activity.',
+    replace: 'Replace this answer?',
+    replaceHint: 'Unsaved text for this question will be replaced. Other tasks and projects stay intact.',
     confirm: 'Replace',
     ready: 'Download started. Check your Downloads.',
-    opened: 'Response card opened.',
+    opened: 'Response opened.',
+    reviewStudents: 'Compare student responses',
+    unrecordedPrompt: 'The original question was not recorded.',
+    restoreStepHint: 'Open these answers with the following prompt. The activity itself stays in place.',
     reviewTitle: 'Compare responses',
-    collect: 'Open student cards',
-    moreCards: 'Add cards',
-    how: 'Students save a card in Files and hand it in through your existing channel. Select several files to compare them here.',
-    accepts: 'Only .dd365card files for this activity. Up to 50 in this tab. Closing the tab clears the list.',
+    collect: 'Open student work',
+    moreCards: 'Add more',
+    how: 'Pupils download a PDF in Answer and return it through the usual school channel. Read the PDF or select several originals here to compare.',
+    accepts:
+      'Up to 50 original response PDFs or older responses from this activity. Reprinted PDFs are for reading only. Cleared when the tab closes.',
     loaded: 'Loaded',
     omit: 'Skipped',
-    badGroup: 'Check the activity, file size and the 50-card limit.',
+    badGroup: 'Check activity and original files. Up to 50 responses per session.',
     clearGroup: 'Clear these cards',
     areYouSure: 'Remove all responses from this tab?',
     stillThere: 'Your downloaded files will be untouched.',
@@ -860,51 +532,551 @@ export const dd365Texts = {
     tag: 'Class',
   },
 }
+
+
+// Author the activities here. A public day is presentation, the stable key travels in saved work.
+import slot from '../lesson/release.json'
+
+type Pair = Record<Locale, string>
+type Task = {
+  code: string, target: string, topic: Pair, ask: Pair, doIt: Pair, explain: Pair, expect: Pair, coach: Pair[],
+  timing: Record<'5'|'10'|'20'|'probe'|'exit', Pair>
+}
+type Profile = {
+  title: Pair, description: Pair, accent: string, subjectKey: string, subject: Pair, team: 1|2|3,
+  limit: Pair, words: Record<string, Pair>, tasks: Task[]
+}
+export const activity: Profile = {
+  "title": {
+    "zh-HK": "經濟學的三種表達",
+    "en": "Economics in Three Views"
+  },
+  "description": {
+    "zh-HK": "點選一句推論，同步看數表和圖形如何改變。由菠蘿包市場延伸至高中經濟微觀、宏觀及兩個選修單元。",
+    "en": "Play an explanation to follow changes on the graph and in the table. Explore microeconomics, macroeconomics and both elective units."
+  },
+  "subjectKey": "economics",
+  "subject": {
+    "zh-HK": "高中經濟",
+    "en": "Senior secondary Economics"
+  },
+  "team": 2,
+  "accent": "#155b72",
+  "words": {},
+  "limit": {
+    "zh-HK": "原創課堂練習。推演只比較不同設定。已列來源的統計屬指定年份的數據，其餘數值是模型假設。",
+    "en": "Original classroom exercises. Steps compare different settings. Sourced data refer to the years shown. Other values are model assumptions."
+  },
+  "tasks": [
+    {
+      "code": "market",
+      "topic": {
+        "zh-HK": "自由市場",
+        "en": "Free market"
+      },
+      "ask": {
+        "zh-HK": "每個菠蘿包售 7 港元，為甚麼會出現短缺？市場會怎樣調整？",
+        "en": "Why is there a shortage at HK$7 per bun? How would the market adjust?"
+      },
+      "target": "#quote",
+      "coach": [
+        {
+          "zh-HK": "把句中的售價改為 10 元。點選「過剩」一句，暫停推演，核對數表和圖上的差距。",
+          "en": "Set the price to $10. Play the surplus sentence and pause. Match both quantities to the gap on the diagram."
+        },
+        {
+          "zh-HK": "按 × 結束推演，點選差距反查。拖動紫色價格線至 E，需求量和供應量有甚麼關係？",
+          "en": "Close with ×. Select the gap to find its sentence. Drag the purple line to E. How do the quantities compare?"
+        },
+        {
+          "zh-HK": "打開「先預測」，填寫預測，再核對。用原均衡與新均衡的數據解釋曲線移動。",
+          "en": "Open Predict first. Enter your prediction and check it. Explain the shift using the old and new equilibria."
+        }
+      ],
+      "doIt": {
+        "zh-HK": "按 × 結束推演，點選差距反查。拖動紫色價格線至 E，需求量和供應量有甚麼關係？",
+        "en": "Close with ×. Select the gap to find its sentence. Drag the purple line to E. How do the quantities compare?"
+      },
+      "explain": {
+        "zh-HK": "打開「先預測」，填寫預測，再核對。用原均衡與新均衡的數據解釋曲線移動。",
+        "en": "Open Predict first. Enter your prediction and check it. Explain the shift using the old and new equilibria."
+      },
+      "expect": {
+        "zh-HK": "有供求表、標示均衡的圖及量化推論的分析圖卡",
+        "en": "A schedule, a labelled equilibrium diagram and a numerical argument"
+      },
+      "timing": {
+        "5": {
+          "zh-HK": "先播放圖下的「顧客增加」示例。停在原價短缺這一步，請學生指出差距，再預測調整方向。",
+          "en": "Play the example of more buyers. Pause at the original-price shortage, identify the gap and predict the direction of adjustment."
+        },
+        "10": {
+          "zh-HK": "把售價調至 7 元，再改為 10 元。區分供不應求與供過於求。比較短缺或過剩的數量和交易量。",
+          "en": "Compare prices of $7 and $10. Identify excess demand or excess supply. Distinguish the size of the gap from the quantity transacted."
+        },
+        "20": {
+          "zh-HK": "先預測顧客增加和麵粉成本上升如何影響市場。說明其他因素不變時，原價的失衡如何促使價格調整，以及哪一個數量沿原有曲線變動。",
+          "en": "First predict the effects of more buyers and a rise in flour costs. Explain the imbalance at the old price, how price adjusts and which quantity moves along an unchanged curve."
+        },
+        "probe": {
+          "zh-HK": "每個菠蘿包售 7 港元，為甚麼會出現短缺？市場會怎樣調整？",
+          "en": "Why is there a shortage at HK$7 per bun? How would the market adjust?"
+        },
+        "exit": {
+          "zh-HK": "打開「先預測」，填寫預測，再核對。用原均衡與新均衡的數據解釋曲線移動。",
+          "en": "Open Predict first. Enter your prediction and check it. Explain the shift using the old and new equilibria."
+        }
+      }
+    },
+    {
+      "code": "elasticity",
+      "topic": {
+        "zh-HK": "價格彈性",
+        "en": "Price elasticity"
+      },
+      "ask": {
+        "zh-HK": "按原有供求，沿需求曲線由 6 元加價至 8 元，為甚麼總收入不變？",
+        "en": "On the original demand curve, why is total revenue unchanged when price rises from $6 to $8?"
+      },
+      "target": "#arcA",
+      "coach": [
+        {
+          "zh-HK": "選擇需求，把 A 設為 6 元，B 設為 8 元。總收入有否改變？如曾改動供求，可按「還原供求」比較。",
+          "en": "Choose Demand. Set A to $6 and B to $8. Does revenue change? If you shifted a curve, try Reset curves."
+        },
+        {
+          "zh-HK": "點選總收入一句。按 × 退出，再按有正負號的面積。拖動 B，哪項效應較大？",
+          "en": "Play the TR sentence. Close with × and tap + and −. Drag B. Which effect is larger?"
+        },
+        {
+          "zh-HK": "切換至供應，試做預測第 2 題。為甚麼單憑供應量不能推算實際總收入？",
+          "en": "Choose Supply. Try prediction 2. Why does quantity supplied alone not tell us actual revenue?"
+        }
+      ],
+      "doIt": {
+        "zh-HK": "點選總收入一句。按 × 退出，再按有正負號的面積。拖動 B，哪項效應較大？",
+        "en": "Play the TR sentence. Close with × and tap + and −. Drag B. Which effect is larger?"
+      },
+      "explain": {
+        "zh-HK": "切換至供應，試做預測第 2 題。為甚麼單憑供應量不能推算實際總收入？",
+        "en": "Choose Supply. Try prediction 2. Why does quantity supplied alone not tell us actual revenue?"
+      },
+      "expect": {
+        "zh-HK": "一張包含數表、圖像、計算及推論的分析圖卡",
+        "en": "A card with a table, diagram, calculation and reasoned conclusion"
+      },
+      "timing": {
+        "5": {
+          "zh-HK": "比較需求曲線上 A、B 的價格、需求量和總收入。",
+          "en": "Compare price, quantity demanded and total revenue at A and B."
+        },
+        "10": {
+          "zh-HK": "按原有供求，比較 4 至 6 元、6 至 8 元及 8 至 10 元三段的弧彈性，結合總收入的變化作解釋。",
+          "en": "Using the original schedules, compare demand elasticity and the change in revenue over $4–6, $6–8 and $8–10."
+        },
+        "20": {
+          "zh-HK": "反轉 A 和 B，核實平均數法。再選「五類彈性」，比較水平線與垂直線，推論兩種極端下的稅項負擔。",
+          "en": "Reverse A and B to verify the midpoint method. In Five cases, compare vertical and horizontal schedules and infer tax incidence at the extremes."
+        },
+        "probe": {
+          "zh-HK": "按原有供求，沿需求曲線由 6 元加價至 8 元，為甚麼總收入不變？",
+          "en": "On the original demand curve, why is total revenue unchanged when price rises from $6 to $8?"
+        },
+        "exit": {
+          "zh-HK": "切換至供應，試做預測第 2 題。為甚麼單憑供應量不能推算實際總收入？",
+          "en": "Choose Supply. Try prediction 2. Why does quantity supplied alone not tell us actual revenue?"
+        }
+      }
+    },
+    {
+      "code": "tax",
+      "topic": {
+        "zh-HK": "從量稅",
+        "en": "Unit tax"
+      },
+      "ask": {
+        "zh-HK": "當需求的價格彈性較低，買賣雙方如何分擔稅款？",
+        "en": "How do buyers and sellers share a tax burden when demand is less elastic?"
+      },
+      "target": "#setting",
+      "coach": [
+        {
+          "zh-HK": "把每個菠蘿包的稅額設為 2 元，比較買方支付的價格和賣方實收價格。",
+          "en": "Set the unit tax to $2. Compare the buyer price and the net seller receipt."
+        },
+        {
+          "zh-HK": "點選政府稅收的長方形，核對算式。拖動紫色箭嘴後，稅收一定增加嗎？",
+          "en": "Select the tax revenue rectangle and check the formula. Drag the purple arrow. Must revenue rise?"
+        },
+        {
+          "zh-HK": "改選「需求彈性較低」。保持原均衡不變，解釋買賣雙方怎樣分擔稅款。",
+          "en": "Choose Demand less elastic. Hold the original equilibrium fixed and explain how the two sides share a tax burden."
+        }
+      ],
+      "doIt": {
+        "zh-HK": "點選政府稅收的長方形，核對算式。拖動紫色箭嘴後，稅收一定增加嗎？",
+        "en": "Select the tax revenue rectangle and check the formula. Drag the purple arrow. Must revenue rise?"
+      },
+      "explain": {
+        "zh-HK": "改選「需求彈性較低」。保持原均衡不變，解釋買賣雙方怎樣分擔稅款。",
+        "en": "Choose Demand less elastic. Hold the original equilibrium fixed and explain how the two sides share a tax burden."
+      },
+      "expect": {
+        "zh-HK": "一張包含數表、圖像、計算及推論的分析圖卡",
+        "en": "A card with a table, diagram, calculation and reasoned conclusion"
+      },
+      "timing": {
+        "5": {
+          "zh-HK": "讀出政策前後兩種價格及交易量。",
+          "en": "Compare both prices and the quantity transacted before and after the policy."
+        },
+        "10": {
+          "zh-HK": "比較原均衡和干預後的價格。用每個價差及交易量核實兩方的總額和政府的稅收。",
+          "en": "Use the initial price and the two new prices to calculate each side’s total and the government’s tax revenue."
+        },
+        "20": {
+          "zh-HK": "保持原均衡不變，改變相對彈性。比較每方所佔份額，再切換到社會盈餘，解釋政府收支與效率損失的關係。",
+          "en": "Keep the initial equilibrium fixed and change relative elasticities. Compare each share. Visit Welfare to distinguish the government budget from the efficiency loss."
+        },
+        "probe": {
+          "zh-HK": "當需求的價格彈性較低，買賣雙方如何分擔稅款？",
+          "en": "How do buyers and sellers share a tax burden when demand is less elastic?"
+        },
+        "exit": {
+          "zh-HK": "改選「需求彈性較低」。保持原均衡不變，解釋買賣雙方怎樣分擔稅款。",
+          "en": "Choose Demand less elastic. Hold the original equilibrium fixed and explain how the two sides share a tax burden."
+        }
+      }
+    },
+    {
+      "code": "subsidy",
+      "topic": {
+        "zh-HK": "從量津貼",
+        "en": "Unit subsidy"
+      },
+      "ask": {
+        "zh-HK": "當需求的價格彈性較低，買賣雙方如何分享津貼？",
+        "en": "How do buyers and sellers share a subsidy when demand is less elastic?"
+      },
+      "target": "#setting",
+      "coach": [
+        {
+          "zh-HK": "把每個菠蘿包的津貼額設為 2 元，比較買方支付的價格和賣方實收價格。",
+          "en": "Set the unit subsidy to $2. Compare the buyer price and the net seller receipt."
+        },
+        {
+          "zh-HK": "點選津貼支出的長方形，核對算式。拖動紫色箭嘴，比較買賣雙方的得益。",
+          "en": "Select the subsidy rectangle and check the calculation. Drag the purple arrow and compare the gains."
+        },
+        {
+          "zh-HK": "改選「需求彈性較低」。保持原均衡不變，解釋買賣雙方怎樣分享津貼。",
+          "en": "Choose Demand less elastic. Hold the original equilibrium fixed and explain how the two sides share a subsidy."
+        }
+      ],
+      "doIt": {
+        "zh-HK": "點選津貼支出的長方形，核對算式。拖動紫色箭嘴，比較買賣雙方的得益。",
+        "en": "Select the subsidy rectangle and check the calculation. Drag the purple arrow and compare the gains."
+      },
+      "explain": {
+        "zh-HK": "改選「需求彈性較低」。保持原均衡不變，解釋買賣雙方怎樣分享津貼。",
+        "en": "Choose Demand less elastic. Hold the original equilibrium fixed and explain how the two sides share a subsidy."
+      },
+      "expect": {
+        "zh-HK": "一張包含數表、圖像、計算及推論的分析圖卡",
+        "en": "A card with a table, diagram, calculation and reasoned conclusion"
+      },
+      "timing": {
+        "5": {
+          "zh-HK": "讀出政策前後兩種價格及交易量。",
+          "en": "Compare both prices and the quantity transacted before and after the policy."
+        },
+        "10": {
+          "zh-HK": "比較原均衡和干預後的價格。用每個價差及交易量核實兩方的總額和政府的津貼支出。",
+          "en": "Use the initial price and the two new prices to calculate each side’s total and the government’s subsidy outlay."
+        },
+        "20": {
+          "zh-HK": "保持原均衡不變，改變相對彈性。比較每方所佔份額，再切換到社會盈餘，解釋政府收支與效率損失的關係。",
+          "en": "Keep the initial equilibrium fixed and change relative elasticities. Compare each share. Visit Welfare to distinguish the government budget from the efficiency loss."
+        },
+        "probe": {
+          "zh-HK": "當需求的價格彈性較低，買賣雙方如何分享津貼？",
+          "en": "How do buyers and sellers share a subsidy when demand is less elastic?"
+        },
+        "exit": {
+          "zh-HK": "改選「需求彈性較低」。保持原均衡不變，解釋買賣雙方怎樣分享津貼。",
+          "en": "Choose Demand less elastic. Hold the original equilibrium fixed and explain how the two sides share a subsidy."
+        }
+      }
+    },
+    {
+      "code": "quota",
+      "topic": {
+        "zh-HK": "配額",
+        "en": "Quota"
+      },
+      "ask": {
+        "zh-HK": "每日配額為 40 個時，為甚麼市場價格高於邊際成本？",
+        "en": "Why is price higher than marginal cost under a quota of 40 buns per day?"
+      },
+      "target": "#setting",
+      "coach": [
+        {
+          "zh-HK": "把配額設為 40 個。找出供應曲線向上折曲的位置。",
+          "en": "Set a quota of 40. Find where the supply curve turns vertically upwards."
+        },
+        {
+          "zh-HK": "點選配額租算式，對照面積。按 × 退出。把箭嘴拖至原均衡數量右方，租值如何改變？",
+          "en": "Play the rent calculation and find its area. Close with ×. Drag past the free-market quantity. What happens to rent?"
+        },
+        {
+          "zh-HK": "改回 40 個，計算每個配額租及配額租總額。解釋租值歸誰。",
+          "en": "Return to 40. Calculate the rent per unit and total rent. Explain who receives it."
+        }
+      ],
+      "doIt": {
+        "zh-HK": "點選配額租算式，對照面積。按 × 退出。把箭嘴拖至原均衡數量右方，租值如何改變？",
+        "en": "Play the rent calculation and find its area. Close with ×. Drag past the free-market quantity. What happens to rent?"
+      },
+      "explain": {
+        "zh-HK": "改回 40 個，計算每個配額租及配額租總額。解釋租值歸誰。",
+        "en": "Return to 40. Calculate the rent per unit and total rent. Explain who receives it."
+      },
+      "expect": {
+        "zh-HK": "一張包含數表、圖像、計算及推論的分析圖卡",
+        "en": "A card with a table, diagram, calculation and reasoned conclusion"
+      },
+      "timing": {
+        "5": {
+          "zh-HK": "找出配額及交易量，比較市場價格和邊際成本。",
+          "en": "Identify the quota and actual quantity. Compare price with marginal cost."
+        },
+        "10": {
+          "zh-HK": "比較配額 40、60 及 70 個，說明在哪個數量下配額有效。",
+          "en": "Compare quotas of 40, 60 and 70. Explain when the quota binds."
+        },
+        "20": {
+          "zh-HK": "假設同質物品，政府把配額免費分配給成本最低的生產者。切換至社會盈餘，指出配額租及效率損失，解釋為甚麼租值不能重複相加。",
+          "en": "Assume identical goods and free licences for the lowest-cost producers. Identify quota rent and deadweight loss in Welfare. Explain why rent cannot be counted twice."
+        },
+        "probe": {
+          "zh-HK": "每日配額為 40 個時，為甚麼市場價格高於邊際成本？",
+          "en": "Why is price higher than marginal cost under a quota of 40 buns per day?"
+        },
+        "exit": {
+          "zh-HK": "改回 40 個，計算每個配額租及配額租總額。解釋租值歸誰。",
+          "en": "Return to 40. Calculate the rent per unit and total rent. Explain who receives it."
+        }
+      }
+    },
+    {
+      "code": "ceiling",
+      "topic": {
+        "zh-HK": "價格上限",
+        "en": "Price ceiling"
+      },
+      "ask": {
+        "zh-HK": "若價格上限為 7 港元，為甚麼實際交易量可能少於均衡數量？",
+        "en": "Why might a price ceiling of $7 lower the quantity transacted below the equilibrium quantity?"
+      },
+      "target": "#quote",
+      "coach": [
+        {
+          "zh-HK": "把句中的價格上限改為 7 元。讀出限價下的需求量和供應量。",
+          "en": "Set the price ceiling in the sentence to $7. Read both quantities at the limit."
+        },
+        {
+          "zh-HK": "點選短缺一句，按 × 退出。拖動上限至 10 元。比較空心點與 E，哪個價格會實際成交？",
+          "en": "Play the shortage sentence. Close with ×. Drag the ceiling to $10. Compare the hollow points with E. Which price applies?"
+        },
+        {
+          "zh-HK": "打開「先預測」。先判斷限價是否有效，再估計交易量。核對時指出限制交易的一方。",
+          "en": "Open Predict first. Decide if the limit binds and predict the quantity transacted. Identify which side limits trade."
+        }
+      ],
+      "doIt": {
+        "zh-HK": "點選短缺一句，按 × 退出。拖動上限至 10 元。比較空心點與 E，哪個價格會實際成交？",
+        "en": "Play the shortage sentence. Close with ×. Drag the ceiling to $10. Compare the hollow points with E. Which price applies?"
+      },
+      "explain": {
+        "zh-HK": "打開「先預測」。先判斷限價是否有效，再估計交易量。核對時指出限制交易的一方。",
+        "en": "Open Predict first. Decide if the limit binds and predict the quantity transacted. Identify which side limits trade."
+      },
+      "expect": {
+        "zh-HK": "把法定價格、實際價格、交易量和均衡連起來的分析圖卡",
+        "en": "A card linking the legal limit, actual price, quantity transacted and equilibrium"
+      },
+      "timing": {
+        "5": {
+          "zh-HK": "比較價格上限與均衡價格。限價有效時，需求量與供應量相差多少？",
+          "en": "Compare the price ceiling with equilibrium. Measure the gap when the limit binds."
+        },
+        "10": {
+          "zh-HK": "讓價格上限低於、等於及高於均衡價。每次從圖和表找出實際價格與交易量。",
+          "en": "Move the price ceiling below, to and above equilibrium. Find the actual price and quantity transacted each time."
+        },
+        "20": {
+          "zh-HK": "保持限價不變，改變供求條件。解釋新均衡如何改變限價的約束力。假設沒有黑市或政府收購。",
+          "en": "Keep the legal limit fixed. Change a market condition. Explain how the new equilibrium affects whether the limit binds. Assume no black market or government purchases."
+        },
+        "probe": {
+          "zh-HK": "若價格上限為 7 港元，為甚麼實際交易量可能少於均衡數量？",
+          "en": "Why might a price ceiling of $7 lower the quantity transacted below the equilibrium quantity?"
+        },
+        "exit": {
+          "zh-HK": "打開「先預測」。先判斷限價是否有效，再估計交易量。核對時指出限制交易的一方。",
+          "en": "Open Predict first. Decide if the limit binds and predict the quantity transacted. Identify which side limits trade."
+        }
+      }
+    },
+    {
+      "code": "floor",
+      "topic": {
+        "zh-HK": "價格下限",
+        "en": "Price floor"
+      },
+      "ask": {
+        "zh-HK": "若價格下限為 11 港元，為甚麼實際交易量可能少於均衡數量？",
+        "en": "Why might a price floor of $11 lower the quantity transacted below the equilibrium quantity?"
+      },
+      "target": "#quote",
+      "coach": [
+        {
+          "zh-HK": "把句中的價格下限改為 11 元。讀出限價下的需求量和供應量。",
+          "en": "Set the price floor in the sentence to $11. Read both quantities at the limit."
+        },
+        {
+          "zh-HK": "點選過剩一句，按 × 退出。拖動下限至 6 元。比較空心點與 E，哪個價格會實際成交？",
+          "en": "Play the surplus sentence. Close with ×. Drag the floor to $6. Compare the hollow points with E. Which price applies?"
+        },
+        {
+          "zh-HK": "打開「先預測」。先判斷限價是否有效，再估計交易量。核對時指出限制交易的一方。",
+          "en": "Open Predict first. Decide if the limit binds and predict the quantity transacted. Identify which side limits trade."
+        }
+      ],
+      "doIt": {
+        "zh-HK": "點選過剩一句，按 × 退出。拖動下限至 6 元。比較空心點與 E，哪個價格會實際成交？",
+        "en": "Play the surplus sentence. Close with ×. Drag the floor to $6. Compare the hollow points with E. Which price applies?"
+      },
+      "explain": {
+        "zh-HK": "打開「先預測」。先判斷限價是否有效，再估計交易量。核對時指出限制交易的一方。",
+        "en": "Open Predict first. Decide if the limit binds and predict the quantity transacted. Identify which side limits trade."
+      },
+      "expect": {
+        "zh-HK": "把法定價格、實際價格、交易量和均衡連起來的分析圖卡",
+        "en": "A card linking the legal limit, actual price, quantity transacted and equilibrium"
+      },
+      "timing": {
+        "5": {
+          "zh-HK": "比較價格下限與均衡價格。限價有效時，需求量與供應量相差多少？",
+          "en": "Compare the price floor with equilibrium. Measure the gap when the limit binds."
+        },
+        "10": {
+          "zh-HK": "讓價格下限低於、等於及高於均衡價。每次從圖和表找出實際價格與交易量。",
+          "en": "Move the price floor below, to and above equilibrium. Find the actual price and quantity transacted each time."
+        },
+        "20": {
+          "zh-HK": "保持限價不變，改變供求條件。解釋新均衡如何改變限價的約束力。假設沒有黑市或政府收購。",
+          "en": "Keep the legal limit fixed. Change a market condition. Explain how the new equilibrium affects whether the limit binds. Assume no black market or government purchases."
+        },
+        "probe": {
+          "zh-HK": "若價格下限為 11 港元，為甚麼實際交易量可能少於均衡數量？",
+          "en": "Why might a price floor of $11 lower the quantity transacted below the equilibrium quantity?"
+        },
+        "exit": {
+          "zh-HK": "打開「先預測」。先判斷限價是否有效，再估計交易量。核對時指出限制交易的一方。",
+          "en": "Open Predict first. Decide if the limit binds and predict the quantity transacted. Identify which side limits trade."
+        }
+      }
+    },
+    {
+      "code": "welfare",
+      "topic": {
+        "zh-HK": "社會盈餘",
+        "en": "Social surplus"
+      },
+      "ask": {
+        "zh-HK": "政府收到的稅款是否等於社會的效率損失？",
+        "en": "Does government tax revenue equal society’s deadweight loss?"
+      },
+      "target": "#law",
+      "coach": [
+        {
+          "zh-HK": "選從量稅，設為每個 2 元。點選 CS 的原有數值，再點選分析中的金額變化，對照兩個面積。",
+          "en": "Choose a $2 unit tax. Select the original CS figure and the sentence about its change. Compare the areas."
+        },
+        {
+          "zh-HK": "按 × 退出，點選 DWL，對照損失三角形。改選津貼，重複點選重疊位置，辨認 G、CS 和 PS。",
+          "en": "Close with ×. Select DWL and find the loss triangle. Switch to a subsidy. Tap the overlap to identify G, CS and PS."
+        },
+        {
+          "zh-HK": "在「先預測」選第 2 題，核對津貼的影響。為甚麼計算 TSS 要扣除政府支出？",
+          "en": "Try question 2 in Predict first. Check the subsidy. Why does TSS deduct the government outlay?"
+        }
+      ],
+      "doIt": {
+        "zh-HK": "按 × 退出，點選 DWL，對照損失三角形。改選津貼，重複點選重疊位置，辨認 G、CS 和 PS。",
+        "en": "Close with ×. Select DWL and find the loss triangle. Switch to a subsidy. Tap the overlap to identify G, CS and PS."
+      },
+      "explain": {
+        "zh-HK": "在「先預測」選第 2 題，核對津貼的影響。為甚麼計算 TSS 要扣除政府支出？",
+        "en": "Try question 2 in Predict first. Check the subsidy. Why does TSS deduct the government outlay?"
+      },
+      "expect": {
+        "zh-HK": "一張包含數表、圖像、計算及推論的分析圖卡",
+        "en": "A card with a table, diagram, calculation and reasoned conclusion"
+      },
+      "timing": {
+        "5": {
+          "zh-HK": "逐項讀取 CS、PS 和政府淨收入，核對總社會盈餘。",
+          "en": "Read CS, PS and net government revenue. Check total social surplus."
+        },
+        "10": {
+          "zh-HK": "比較同為每個 2 元的稅及津貼，說明交易量不足或過多如何造成淨損失。",
+          "en": "Compare a $2 tax with a $2 subsidy. Explain how underproduction and overproduction each cause a loss."
+        },
+        "20": {
+          "zh-HK": "在沒有界外效應的假設下，以 MB 和 MC 解釋有效率的數量。選配額或限價，說明配給規則為甚麼會影響盈餘。",
+          "en": "Explain efficient output using MB and MC in the absence of externalities. Try a quota or price control and discuss how the allocation rule affects surplus."
+        },
+        "probe": {
+          "zh-HK": "政府收到的稅款是否等於社會的效率損失？",
+          "en": "Does government tax revenue equal society’s deadweight loss?"
+        },
+        "exit": {
+          "zh-HK": "在「先預測」選第 2 題，核對津貼的影響。為甚麼計算 TSS 要扣除政府支出？",
+          "en": "Try question 2 in Predict first. Check the subsidy. Why does TSS deduct the government outlay?"
+        }
+      }
+    }
+  ]
+}
+const choices = Object.fromEntries(activity.tasks.map(task => [
+  task.code, { ...task, start: '#' + task.code },
+]))
+const facilitation = {
+  byCode: Object.fromEntries(activity.tasks.map(t => [t.code,t.code])),
+  library: Object.fromEntries(activity.tasks.map(t => [t.code,t.timing])),
+}
 export const dd365Lessons = {
   main: {
-    id: '017',
-    view: 'main',
-    slug: 'camera-position',
-    area: 'explore',
-    subject: {
-      'zh-HK': '地理與媒體',
-      en: 'Visual geography',
-    },
-    team: 2,
-    doIt: {
-      'zh-HK': '先對準一個地標，找出兩個可能的機位。再對照第二個地標。',
-      en: 'Line up one landmark and find two possible viewpoints. Compare a second landmark.',
-    },
-    explain: {
-      'zh-HK': '第二個地標排除了哪個機位？以遮擋或左右次序說明。',
-      en: 'Which position did the second landmark rule out? Explain using overlap or left-to-right order.',
-    },
-    expect: {
-      'zh-HK': '一對可供同伴核對的取景圖',
-      en: 'Two viewpoints for a partner to check',
-    },
-    limit: {
-      'zh-HK': '使用模擬的維港景觀。只分析指定地標，毋須找出任何人的位置。',
-      en: 'Use the simulated harbour. Work with landmarks only, never a person’s location.',
-    },
-    title: {
-      'zh-HK': '攝影師站在哪裏？',
-      en: 'Where Was the Camera?',
-    },
-    ask: {
-      'zh-HK': '轉動鏡頭，能否把鐘樓移到另一幢大樓背後？',
-      en: 'Can a turn of the lens put the clock tower behind a building?',
-    },
-    start: '',
-    dark: false,
-    accent: '#1b617e',
-    feature: false,
+    id:slot.key, day:slot.day ?? '◇', view:'main', slug:slot.slug, type:slot.type,
+    subject:activity.subject, team:activity.team, title:activity.title,
+    accent:activity.accent, dark:false, limit:activity.limit, facilitation, choices,
+    ...choices[slot.preset],
   },
 }
-
-export const dd365Files = {
-  main_primary_1: {
-    'zh-HK': '匯出圖卡與列印',
-    en: 'Export or print a card',
-  },
+export const workWords: Record<string,Pair> = {
+  intro:{'zh-HK':'挑戰',en:'Challenge'}, evidence:{'zh-HK':'把觀察加入回應',en:'Add observation to response'},
+  draft:{'zh-HK':'尚未儲存',en:'Unsaved work'}, save:{'zh-HK':'儲存作品',en:'Save work'},
+  open:{'zh-HK':'開啟作品',en:'Open work'}, undo:{'zh-HK':'復原',en:'Undo'}, redo:{'zh-HK':'重做',en:'Redo'},
+  saved:{'zh-HK':'已確認取得作品檔',en:'File confirmed'}, restored:{'zh-HK':'已開啟作品',en:'Work opened'},
+  reset:{'zh-HK':'再試一次',en:'Try again'}, help:{'zh-HK':'玩法',en:'How it works'},
+  local:{'zh-HK':'作品只留在本頁。離開前請儲存作品檔。',en:'Work stays on this page. Save a file before leaving.'},
+  invalid:{'zh-HK':'無法開啟這份作品，原有進度已保留。請選擇本活動的作品檔。',en:'Choose a work file from this activity. Your work has not changed.'},
+  clearTask:{'zh-HK':'要重新開始這道題目嗎？你可以按「復原」取回這一步。',en:'Start this task again? Undo will bring this step back.'},
+  replace:{'zh-HK':'開啟作品會取代目前未儲存的進度。仍要開啟嗎？',en:'Open this file and replace unsaved work?'},
+  changes:{'zh-HK':'選取檔案期間作品有改動，請再選一次。',en:'Your work changed while opening the file. Please choose it again.'},
+  fileHint:{'zh-HK':'作品檔可繼續編輯。回應 PDF 只供分享你填寫的答案。',en:'The work file is editable. A response PDF shares the answers you enter.'},
+  more:{'zh-HK':'下一題',en:'Next task'}, previous:{'zh-HK':'上一題',en:'Previous task'},
+  ...activity.words,
 }
