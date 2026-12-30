@@ -1,27 +1,25 @@
 {
   "slug": "camera-position",
   "name": {
-    "zh-HK": "攝影師站在哪裏？",
-    "en": "Where Was the Camera?"
+    "zh-HK": "經濟學的三種表達",
+    "en": "Economics in Three Views"
   },
   "tagline": {
-    "zh-HK": "轉動鏡頭，能否把鐘樓移到另一幢大樓背後？",
-    "en": "Can a turn of the lens put the clock tower behind a building?"
+    "zh-HK": "點選分析句，逐步看曲線移動、短缺出現及價格調整。數表、圖像和文字同步變化。",
+    "en": "Select a sentence to watch curves shift, a shortage emerge and prices adjust. The figures, graph and explanation move together."
   },
   "description": {
-    "zh-HK": "沿海旁移動鏡頭、調整視角，再以地標方位、遠近和遮擋重建取景位置。用俯視圖驗證你的推論。",
-    "en": "Move along a harbour model, turn the lens and reconstruct a shot. Test bearings, relative size and occlusion in plan view."
+    "zh-HK": "從校園菠蘿包市場出發，對照數表、圖像及經濟推論，逐步探究香港中學文憑試經濟科的微觀、宏觀及選修課題。比較五類價格彈性，推演政府干預與社會盈餘，再分析國民收入、通脹、貨幣及國際貿易。可暫停、重播、核對預測及匯出附圖解釋。",
+    "en": "Start with pineapple buns at school. Explore microeconomics, macroeconomics and electives for HKDSE Economics through linked tables, graphs and explanations. Compare five cases of elasticity and trace policy effects on social surplus. Investigate national income, inflation, money and trade. Pause, replay, check predictions and export illustrated explanations."
   },
   "audiences": [
     "teacher",
     "student"
   ],
   "subjects": [
-    "stem",
     "cross"
   ],
   "levels": [
-    "primary",
     "secondary"
   ],
   "usesAi": false,
@@ -31,5 +29,9 @@
   "screenshots": [
     "https://raw.githubusercontent.com/evoke-AI-lab/365-app-017-camera-position/main/catalogue/preview.webp"
   ],
-  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-017-camera-position/main/catalogue/icon.png"
+  "icon": "https://raw.githubusercontent.com/evoke-AI-lab/365-app-017-camera-position/main/catalogue/icon.png",
+  "languages": [
+    "zh",
+    "en"
+  ]
 }

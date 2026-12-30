@@ -1,0 +1,42 @@
+{
+  "market": [
+    "#quote",
+    "#marketGraph",
+    "#practice"
+  ],
+  "elasticity": [
+    "#arcA",
+    "#marketGraph",
+    "#side"
+  ],
+  "tax": [
+    "#setting",
+    "#marketGraph",
+    "#comparison"
+  ],
+  "subsidy": [
+    "#setting",
+    "#marketGraph",
+    "#comparison"
+  ],
+  "quota": [
+    "#setting",
+    "#marketGraph",
+    "#practice"
+  ],
+  "ceiling": [
+    "#quote",
+    "#marketGraph",
+    "#practice"
+  ],
+  "floor": [
+    "#quote",
+    "#marketGraph",
+    "#practice"
+  ],
+  "welfare": [
+    "#law",
+    "#metric-loss",
+    "#practice"
+  ]
+}

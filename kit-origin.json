@@ -1,0 +1,23 @@
+{
+  "base": "51b52c36bcb85fcf6e6bc1389740d3c93ed8f5fc",
+  "template": "a87e56224376c06cb071f1519522f79638ee5ccd",
+  "origin": {
+    "template": "https://github.com/evoke-AI-lab/365-app-template",
+    "revision": "1ac2d7291f291a170032b360b342a7d3626c49c7",
+    "series": "january",
+    "id": "017",
+    "slug": "camera-position",
+    "sha256": "395ee643b11bf026ba0223fee88cb75114548789ef46c6571a8acddfabea2f7d"
+  },
+  "subject": "economics",
+  "codes": [
+    "market",
+    "elasticity",
+    "tax",
+    "subsidy",
+    "quota",
+    "ceiling",
+    "floor",
+    "welfare"
+  ]
+}
