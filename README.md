@@ -84,3 +84,9 @@ pnpm dev
 課程源碼及測試位於 `lesson/week-three/src/economics/`，文字及教案位於 `lib/subject.ts` 和 `lib/i18n.ts`，導賞目標位於 `lesson/walkthrough.json`。`public/work/` 由建置程序產生。第三方授權列於 `notices/`。
 
 Edit lesson code and tests in `lesson/week-three/src/economics/`, bilingual terms and plans in `lib/subject.ts` and `lib/i18n.ts`, and guide targets in `lesson/walkthrough.json`. The build generates `public/work/`. See `notices/` for third-party licences.
+
+## 保留作品 · Keep work
+
+在「檔案」可選擇保留作品，預設關閉。保留經濟學練習、圖表設定及解說。課堂回應請另存。裝置副本只適用於同一瀏覽器。若管理員已為本程式開啟 365 帳戶儲存，使用者可另行確認保留帳戶副本，供同一帳戶跨裝置取回。請勿輸入私人資料。在共用電腦只用作品檔，並保留最新的下載檔案作備份。刪除副本後，已開啟的作品仍在本頁。
+
+In Files, keeping work is off by default. Keeps economic investigations, graph settings and explanations. Save classroom responses separately. A device copy stays in this browser. Where a portal administrator has enabled storage for this app, the user can confirm an account copy for use on another device. Use project files on shared computers. Keep personal details out of the work and download a backup. Removing a copy leaves the current page open.
