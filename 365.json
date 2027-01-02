@@ -33,5 +33,43 @@
   "languages": [
     "zh",
     "en"
-  ]
+  ],
+  "guide": {
+    "search": {
+      "zh-HK": [
+        "經濟學",
+        "需求",
+        "供應",
+        "短缺",
+        "價格彈性",
+        "均衡價格",
+        "香港中學文憑試"
+      ],
+      "en": [
+        "economics",
+        "demand",
+        "supply",
+        "shortage",
+        "price elasticity",
+        "equilibrium",
+        "HKDSE"
+      ]
+    },
+    "classroom": {
+      "zh-HK": "以校園菠蘿包市場為例。請學生從數表找出某價格下的需求量和供應量，先算出差額，再在圖上指出同一段距離。\n\n逐句播放市場調整過程，每次暫停都先預測下一個變化。最後請三人一組分別用一行數據、一幅圖及一句推論解釋同一個結果。",
+      "en": "Start with the school pineapple bun market. At a chosen price, read quantity demanded and quantity supplied from the table. Calculate the gap and locate the same distance on the graph.\n\nPause after each step and predict the next adjustment. In groups of three, explain one result with a row of data, a graph and a sentence of economic reasoning."
+    },
+    "faq": [
+      {
+        "question": {
+          "zh-HK": "怎樣分辨沿需求曲線移動和整條曲線移動？",
+          "en": "How can we distinguish movement along a demand curve from a shift?"
+        },
+        "answer": {
+          "zh-HK": "固定其他條件，只改貨品本身的價格，在同一曲線找出新位置。再固定價格，比較其他需求因素改變前後的需求量。",
+          "en": "Hold other factors fixed and change the good’s own price to find another point on the curve. Then hold price fixed and compare quantities before and after another demand factor changes."
+        }
+      }
+    ]
+  }
 }
